@@ -326,6 +326,19 @@
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 </style>
+  <style>
+    .lp-photo {
+      display: block;
+      width: min(calc(100% - 40px), 760px);
+      height: auto;
+      margin: clamp(24px, 4vw, 48px) auto 0;
+      border-radius: 14px;
+    }
+    .lp-photo--hero { width: min(calc(100% - 40px), 920px); }
+    @media (max-width: 600px) {
+      .lp-photo { width: calc(100% - 32px); border-radius: 10px; }
+    }
+  </style>
 </head>
 <body>
 <header class="nav">
@@ -383,6 +396,7 @@
         </div>
       </div>
     </div>
+    <img class="lp-photo lp-photo--hero" src="./lp-images/hero.webp" width="1440" height="960" alt="東京で次の仕事を探す外国籍の社会人" fetchpriority="high" decoding="async">
   </section>
 
   <!-- ============ ABOUT ============ -->
@@ -497,6 +511,7 @@
       </div>
       <p class="lead-body rv">SES・SIerから自社開発へ移るときの考え方は <a class="ilink" href="/guide/ses-to-inhouse/">外国籍エンジニアが、SES・SIerから自社開発やSaaSへ転職できますか？</a> にまとめています。</p>
     </div>
+    <img class="lp-photo" src="./lp-images/context.webp" width="1200" height="800" alt="日本のオフィスで同僚と働く外国籍の社員" loading="lazy" decoding="async">
   </section>
 
   <!-- ============ VISA ============ -->
@@ -545,6 +560,7 @@
         <div class="step rv"><span class="marker">6</span><h3>入社</h3><p>入社後に必要な届出のタイミングもご案内します。</p></div>
       </div>
     </div>
+    <img class="lp-photo" src="./lp-images/detail.webp" width="1200" height="800" alt="日本の職場で面接に臨む候補者" loading="lazy" decoding="async">
   </section>
 
   <!-- ============ WHY AGENTBEST ============ -->
