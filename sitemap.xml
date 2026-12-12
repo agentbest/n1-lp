@@ -1,17 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://n1.agent-best.net/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://n1.agent-best.net/guide/</loc><lastmod>2026-11-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://n1.agent-best.net/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://n1.agent-best.net/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n1.agent-best.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n1.agent-best.net/"/>
+  </url>
+  <url><loc>https://n1.agent-best.net/en/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://n1.agent-best.net/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://n1.agent-best.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://n1.agent-best.net/"/>
+  </url>
+  <url><loc>https://n1.agent-best.net/engineer/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/consultant/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/bilingual/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/gijinkoku-job-change/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/shozoku-kikan-todokede/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/shuro-shikaku-shomeisho/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/permanent-resident-spouse/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/koudo-senmonshoku/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/gap-after-resignation/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://n1.agent-best.net/guide/n1-same-jobs/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/n1-same-jobs/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/hiring-companies-check/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/shokumu-keirekisho/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://n1.agent-best.net/guide/mensetsu/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://n1.agent-best.net/guide/ses-to-inhouse/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://n1.agent-best.net/guide/choose-agent/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/ses-to-inhouse/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/choose-agent/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/it-consultant/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/salary-up/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/generative-ai/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/bilingual-roles/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/overseas-experience/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/pm-pmo/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/tech-interview/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/case-interview/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/job-changes/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/age-30s-40s/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/resume-examples/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://n1.agent-best.net/guide/visa-after-offer/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
