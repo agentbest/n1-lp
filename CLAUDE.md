@@ -17,6 +17,7 @@
 
 ## 計測
 - Calendly のリンクは `?utm_source=n1&utm_medium=<lp|engineer|consultant|bilingual|guide|en>&utm_content=<置き場所>`。
+- 記事の求人カード（2026-12-20）：`tools/build.mjs` の `jobsBox()`／`jobsJs`。jobsite（jobs.agent-best.net）の `tools/n1-jobs.js` が毎週作る `https://agentbest.github.io/jobsite/data/n1-jobs.json` を閲覧時に読み、本文のあと・相談ボックスの前に4枚（区分は `jobArea()`：it-consultant・pm-pmo・case-interview＝consultant／bilingual-roles＝bilingual／他＝engineer）。読めなければ枠ごと出ない。⚠ 在留資格の記事（cat='visa'）はビザの保証のように読まれないよう求人一覧へのリンクだけ。見出しは事実だけ（「外国籍の方の応募について記載のある求人」）で、当社が外国籍可を保証する書き方にしない。リンクは `utm_source=n1&utm_medium=guide-jobs|guide-jobs-all|guide-jobs-link&utm_content=<slug>`、クリックは GA4 `jobs_click`（placement＝`data-jobs`・job_id）。
 - クリックは GA4 イベント `calendly_click`（placement = `data-cta`、例 `engineer-top`）。LINEは従来どおり `line_add_friend`。
 
 ## 共通ルール

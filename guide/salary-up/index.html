@@ -318,6 +318,21 @@
   .art ol.steps li{position:relative;padding:0 0 14px 44px;counter-increment:s}
   .art ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent-tint);color:var(--accent-ink);font-weight:900;font-size:.85rem;display:grid;place-items:center}
   .art ol.steps li b{display:block;color:var(--ink)}
+  /* 記事の求人カード（jobsite の data/n1-jobs.json を閲覧時に読む） */
+  .njobs{margin:40px 0 0}
+  .njobs[hidden]{display:none}
+  .art .njobs h2{margin:0 0 6px}
+  .art .njobs .lead{font-size:.86rem;color:var(--ink-faint);margin:0 0 14px}
+  .njobs ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .art .njobs li{margin:0}
+  .art .njobs li a{display:block;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:400}
+  .art .njobs li a:hover{border-color:var(--accent)}
+  .njobs .co{display:block;font-size:.8rem;color:var(--ink-faint)}
+  .njobs .ti{display:block;font-weight:800;font-size:.97rem;line-height:1.6;margin:2px 0 4px}
+  .njobs .mt{display:block;font-size:.84rem;color:var(--ink-soft)}
+  .art .njobs .all{display:inline-block;margin-top:12px;font-size:.9rem}
+  .jlink{margin:36px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+  .art .jlink p{margin:0;font-size:.92rem}
   .oth{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
   .art .oth a{text-decoration:none;font-size:.86rem;padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
   .art .oth a:hover{border-color:var(--accent);color:var(--accent-ink)}
@@ -369,6 +384,12 @@
 <p>当社は自社開発・SaaS・AI・コンサルの求人を扱い、日本人の候補者と同じ基準でご紹介します。年収や入社日の交渉は、本人に代わって企業と行います。</p>
 
 
+  <section class="njobs" hidden data-area="engineer" data-slug="salary-up">
+    <h2>外国籍の方の応募について記載のある求人</h2>
+    <p class="lead">求人票に、外国籍の方の応募や日本語の条件（ビジネスレベル・N1など）についての記載がある求人です。応募の条件は求人ごとに異なります。</p>
+    <ul></ul>
+    <a class="all" href="https://jobs.agent-best.net/jobs/engineer/?utm_source=n1&amp;utm_medium=guide-jobs-all&amp;utm_content=salary-up" data-jobs="guide-jobs-all" target="_blank" rel="noopener">ほかの求人を見る →</a>
+  </section>
   <div class="cta-box">
     <h2>外国籍エンジニア・ITコンサル（経験者）の転職相談</h2>
     <p>エージェントベストは、日本で働いた経験のある外国籍のエンジニア・ITコンサル・PMの方に、日本人の候補者と同じ求人を同じ基準でご紹介しています。経験を正当に評価する会社か、外国籍の方の採用経験や在留資格の手続きへの協力を、応募の前に企業へ確認します。面談は日本語・オンライン、費用はかかりません。</p>
@@ -379,6 +400,14 @@
     <ul><li><a href="/guide/it-consultant/">外国籍でもITコンサル・戦略コンサルに転職できますか？</a></li><li><a href="/guide/generative-ai/">生成AI・LLMの経験は、日本の転職でどう評価されますか？</a></li><li><a href="/guide/bilingual-roles/">日本語と英語の両方を使える人は、どんな職種で評価されますか？</a></li><li><a href="/guide/overseas-experience/">母国での開発・コンサル経験は、日本でどう評価されますか？</a></li><li><a href="/guide/gijinkoku-job-change/">「技術・人文知識・国際業務」の在留資格のまま転職できますか？</a></li><li><a href="/guide/shozoku-kikan-todokede/">転職したら入管への届出は必要ですか？（14日以内）</a></li></ul>
   </div>
 </main>
+<script>(function(){var s=document.querySelector('.njobs');if(!s||!window.fetch)return;
+fetch('https://agentbest.github.io/jobsite/data/n1-jobs.json').then(function(r){return r.ok?r.json():null}).then(function(d){var a=d&&d.c&&d.c[s.getAttribute('data-area')];if(!a||a.length<3)return;
+var slug=s.getAttribute('data-slug'),h=0;for(var i=0;i<slug.length;i++)h=(h*31+slug.charCodeAt(i))%9973;
+var e=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var html='';for(var k=0;k<Math.min(4,a.length);k++){var j=a[(h+k)%a.length];
+html+='<li><a href="https://jobs.agent-best.net/job/'+encodeURIComponent(j[0])+'/?utm_source=n1&amp;utm_medium=guide-jobs&amp;utm_content='+encodeURIComponent(slug)+'" data-jobs="guide-jobs" data-job-id="'+e(j[0])+'" target="_blank" rel="noopener"><span class="co">'+e(j[1])+'</span><span class="ti">'+e(j[2])+'</span><span class="mt">'+e(j[3])+(j[4]?'　'+e(j[4]):'')+'</span></a></li>';}
+s.querySelector('ul').innerHTML=html;s.hidden=false;}).catch(function(){});})();
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-jobs]');if(a&&typeof window.gtag==='function'){window.gtag('event','jobs_click',{placement:a.getAttribute('data-jobs'),job_id:a.getAttribute('data-job-id')||'',page_path:location.pathname});}});</script>
 
 <footer class="ft">
   <div class="wrap">

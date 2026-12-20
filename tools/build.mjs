@@ -66,6 +66,21 @@ const articleCss = `
   .art ol.steps li{position:relative;padding:0 0 14px 44px;counter-increment:s}
   .art ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent-tint);color:var(--accent-ink);font-weight:900;font-size:.85rem;display:grid;place-items:center}
   .art ol.steps li b{display:block;color:var(--ink)}
+  /* 記事の求人カード（jobsite の data/n1-jobs.json を閲覧時に読む） */
+  .njobs{margin:40px 0 0}
+  .njobs[hidden]{display:none}
+  .art .njobs h2{margin:0 0 6px}
+  .art .njobs .lead{font-size:.86rem;color:var(--ink-faint);margin:0 0 14px}
+  .njobs ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .art .njobs li{margin:0}
+  .art .njobs li a{display:block;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:400}
+  .art .njobs li a:hover{border-color:var(--accent)}
+  .njobs .co{display:block;font-size:.8rem;color:var(--ink-faint)}
+  .njobs .ti{display:block;font-weight:800;font-size:.97rem;line-height:1.6;margin:2px 0 4px}
+  .njobs .mt{display:block;font-size:.84rem;color:var(--ink-soft)}
+  .art .njobs .all{display:inline-block;margin-top:12px;font-size:.9rem}
+  .jlink{margin:36px 0 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+  .art .jlink p{margin:0;font-size:.92rem}
   .oth{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
   .art .oth a{text-decoration:none;font-size:.86rem;padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft)}
   .art .oth a:hover{border-color:var(--accent);color:var(--accent-ink)}
@@ -142,6 +157,36 @@ ${clickJs}
 
 const org = { '@type': 'EmploymentAgency', '@id': 'https://www.agent-best.net/#organization', name: '株式会社エージェントベスト', url: 'https://www.agent-best.net/' };
 const visaNote = d => `<p class="note">※ この記事は、出入国在留管理庁が公表している制度をもとにした一般的な説明です（${d.replace(/-/g, '/')}時点）。制度は変わることがあり、個別のケースで在留資格が認められるかどうかは、<a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener">出入国在留管理庁</a>または行政書士にご確認ください。当社は在留資格の申請の代行は行っていません。</p>`;
+// ---- 記事の求人（2026-12-20）----
+// jobsite（jobs.agent-best.net）の tools/n1-jobs.js が毎週作る data/n1-jobs.json を閲覧時に読み、本文のあと・相談ボックスの前に4枚出す。
+// 選び方は求人票の本文の文言だけ（外国籍の応募・ビジネスレベルの日本語の記載）。当社が外国籍可・在留資格を保証する書き方にしない。
+// 在留資格の記事（cat='visa'）はビザの保証のように読まれないよう、カードを出さず求人一覧へのリンクだけ。
+const JOBS = 'https://jobs.agent-best.net';
+const JOBS_DATA = 'https://agentbest.github.io/jobsite/data/n1-jobs.json';   // Vercel（jobs-front）の転送量を使わないよう Pages を直接読む
+const jobArea = a => a.cat === 'experienced' && ['it-consultant', 'pm-pmo', 'case-interview'].includes(a.slug) ? 'consultant'
+  : a.slug === 'bilingual-roles' ? 'bilingual' : 'engineer';
+const JOB_ALL = { engineer: '/jobs/engineer/', consultant: '/jobs/it-consultant/', bilingual: '/' };
+const jobsUtm = (medium, content) => `utm_source=n1&amp;utm_medium=${medium}&amp;utm_content=${content}`;
+const jobsBox = a => {
+  if (a.cat === 'visa') return `  <div class="jlink"><p><a href="${JOBS}/?${jobsUtm('guide-jobs-link', a.slug)}" data-jobs="guide-visa-link" target="_blank" rel="noopener">エージェントベストジョブ転職で求人を探す →</a></p></div>`;
+  const area = jobArea(a);
+  return `  <section class="njobs" hidden data-area="${area}" data-slug="${a.slug}">
+    <h2>外国籍の方の応募について記載のある求人</h2>
+    <p class="lead">求人票に、外国籍の方の応募や日本語の条件（ビジネスレベル・N1など）についての記載がある求人です。応募の条件は求人ごとに異なります。</p>
+    <ul></ul>
+    <a class="all" href="${JOBS}${JOB_ALL[area]}?${jobsUtm('guide-jobs-all', a.slug)}" data-jobs="guide-jobs-all" target="_blank" rel="noopener">ほかの求人を見る →</a>
+  </section>`;
+};
+// 記事ごとに開始位置をずらして4件（同じ求人ばかり並ばないように）。読めなければ枠ごと出さない
+const jobsJs = `<script>(function(){var s=document.querySelector('.njobs');if(!s||!window.fetch)return;
+fetch('${JOBS_DATA}').then(function(r){return r.ok?r.json():null}).then(function(d){var a=d&&d.c&&d.c[s.getAttribute('data-area')];if(!a||a.length<3)return;
+var slug=s.getAttribute('data-slug'),h=0;for(var i=0;i<slug.length;i++)h=(h*31+slug.charCodeAt(i))%9973;
+var e=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var html='';for(var k=0;k<Math.min(4,a.length);k++){var j=a[(h+k)%a.length];
+html+='<li><a href="${JOBS}/job/'+encodeURIComponent(j[0])+'/?utm_source=n1&amp;utm_medium=guide-jobs&amp;utm_content='+encodeURIComponent(slug)+'" data-jobs="guide-jobs" data-job-id="'+e(j[0])+'" target="_blank" rel="noopener"><span class="co">'+e(j[1])+'</span><span class="ti">'+e(j[2])+'</span><span class="mt">'+e(j[3])+(j[4]?'　'+e(j[4]):'')+'</span></a></li>';}
+s.querySelector('ul').innerHTML=html;s.hidden=false;}).catch(function(){});})();
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-jobs]');if(a&&typeof window.gtag==='function'){window.gtag('event','jobs_click',{placement:a.getAttribute('data-jobs'),job_id:a.getAttribute('data-job-id')||'',page_path:location.pathname});}});</script>`;
+
 const ctaBox = (medium, h = SITE_NAME) => `  <div class="cta-box">
     <h2>${esc(h)}</h2>
     <p>エージェントベストは、日本で働いた経験のある外国籍のエンジニア・ITコンサル・PMの方に、日本人の候補者と同じ求人を同じ基準でご紹介しています。経験を正当に評価する会社か、外国籍の方の採用経験や在留資格の手続きへの協力を、応募の前に企業へ確認します。面談は日本語・オンライン、費用はかかりません。</p>
@@ -172,12 +217,14 @@ for (const a of articles) {
   <div class="answer"><span class="lbl">結論</span><p>${a.answer}</p></div>
 ${a.body}
 ${a.cat === 'visa' ? visaNote(d) : ''}
+${jobsBox(a)}
 ${ctaBox('guide')}
   <div class="rel">
     <h2>あわせて読みたい</h2>
     <ul>${related.map(r => `<li><a href="/guide/${r.slug}/">${esc(r.title)}</a></li>`).join('')}</ul>
   </div>
 </main>
+${jobsJs}
 ` + foot('guide', '外国籍経験者 ガイド');
   const dir = path.join(ROOT, 'guide', a.slug);
   fs.mkdirSync(dir, { recursive: true });
