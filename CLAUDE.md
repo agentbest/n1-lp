@@ -12,6 +12,7 @@
 - `index.html` LPは手書き。`<!-- guide-list -->` と `<!-- ab-network -->` の間だけ build が書き換える。LPの `<style>` は他の全ページに流用される（CSSを変えたら build を流す）。
 - `tools/guide-src.mjs` 記事の原本（1記事1問・冒頭に結論）。記事ごとに `date`（更新日）・`published`（公開日）。カテゴリは `CATS` の順に一覧へ出る。
 - `tools/pages-src.mjs` 職種ページ `/engineer/`（A）・`/consultant/`（B）・`/bilingual/`（C）の原本。
+- 記事画像（2026-12-26）：`assets/guide-cover/<slug>.webp`（1200×630）を記事冒頭と og:image に使う（無い記事は画像なしのまま）。**新しい記事は公開前に画像を作る**：slug・title・カテゴリの JSON Lines を作り `py C:\Users\user\content-expansion\tools\article-art\batch.py <list.jsonl>`（site は `n1`、out は `assets/guide-cover/<slug>.webp`）→ `node tools/build.mjs`。
 - `tools/build.mjs` → guide/・職種ページ・`/en/`（英語の本文は build.mjs の中）・sitemap.xml（ja⇔en の hreflang 付き）・robots.txt・llms.txt を生成。編集したら `node tools/build.mjs`。
 - `tools/ogp/src.html` → ogp.png（手順はファイル先頭のコメント。ヘッドレスChromeは `--disable-gpu` を付けると画像が描かれないので付けない）。
 

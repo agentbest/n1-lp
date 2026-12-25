@@ -16,6 +16,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const dateOf = a => a.date || UPDATED;
 const SITE_NAME = '外国籍エンジニア・ITコンサル（経験者）の転職相談';
+// 記事ごとの画像（2026-12-26）：assets/guide-cover/<slug>.webp（content-expansion/tools/article-art で作る）。無い記事は画像なしの表示のまま
+const coverOf = slug => fs.existsSync(path.join(ROOT, 'assets', 'guide-cover', slug + '.webp')) ? `/assets/guide-cover/${slug}.webp` : null;
 
 // LPの <style> から :root〜テーマ変数とヘッダー・フッター周りをそのまま流用する
 const lp = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -33,6 +35,7 @@ const articleCss = `
   .art .cat{font-size:.78rem;font-weight:800;color:var(--warm);letter-spacing:.06em}
   .art h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.45;font-weight:900;margin:10px 0 12px;letter-spacing:-.01em;text-wrap:balance}
   .art .meta{font-size:.8rem;color:var(--ink-faint)}
+  .art .cover{width:100%;height:auto;aspect-ratio:1200/630;border-radius:10px;display:block;margin:22px 0 0;border:1px solid var(--line)}
   .answer{margin:28px 0 8px;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;box-shadow:var(--shadow)}
   .answer .lbl{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--accent-ink);margin-bottom:8px}
   .answer p{font-size:1rem;line-height:1.9}
@@ -91,7 +94,7 @@ const clickJs = `<script>document.addEventListener('click',function(e){var a=e.t
 
 const roleNav = rolePages.map(p => `<a href="/${p.key}/">${esc(p.navName)}</a>`).join('\n      ');
 
-const head = ({ title, desc, url, jsonld, ogType = 'article', medium }) => `<!DOCTYPE html>
+const head = ({ title, desc, url, jsonld, ogType = 'article', medium, image }) => `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -109,7 +112,7 @@ const head = ({ title, desc, url, jsonld, ogType = 'article', medium }) => `<!DO
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="${ORIGIN}/ogp.png">
+<meta property="og:image" content="${image || ORIGIN + '/ogp.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XXMP8Y1B4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1XXMP8Y1B4');</script>
@@ -197,24 +200,26 @@ const ctaBox = (medium, h = SITE_NAME) => `  <div class="cta-box">
 for (const a of articles) {
   const url = `${ORIGIN}/guide/${a.slug}/`;
   const d = dateOf(a);
+  const cover = coverOf(a.slug);
+  const image = cover ? ORIGIN + cover : `${ORIGIN}/ogp.png`;
   const related = articles.filter(x => x.slug !== a.slug && x.cat === a.cat).slice(0, 4)
     .concat(articles.filter(x => x.cat !== a.cat).slice(0, 2));
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: a.title, description: a.desc, inLanguage: 'ja', datePublished: a.published || UPDATED, dateModified: d,
-      mainEntityOfPage: url, author: org, publisher: org, image: `${ORIGIN}/ogp.png` },
+      mainEntityOfPage: url, author: org, publisher: org, image },
     { '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: a.title, acceptedAnswer: { '@type': 'Answer', text: strip(a.answer) } }] },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${ORIGIN}/` },
       { '@type': 'ListItem', position: 2, name: '転職ガイド', item: `${ORIGIN}/guide/` },
       { '@type': 'ListItem', position: 3, name: a.title, item: url } ] },
   ] };
-  const html = head({ title: `${a.title}｜外国籍エンジニア・ITコンサルの転職ガイド｜エージェントベスト`, desc: a.desc, url, jsonld, medium: 'guide' }) + `
+  const html = head({ title: `${a.title}｜外国籍エンジニア・ITコンサルの転職ガイド｜エージェントベスト`, desc: a.desc, url, jsonld, medium: 'guide', image }) + `
 <main class="art">
   <p class="crumb"><a href="/">トップ</a> › <a href="/guide/">転職ガイド</a></p>
   <span class="cat">${esc(CATS[a.cat])}</span>
   <h1>${esc(a.title)}</h1>
   <p class="meta">更新日 <time datetime="${d}">${d.replace(/-/g, '/')}</time>　株式会社エージェントベスト</p>
-  <div class="answer"><span class="lbl">結論</span><p>${a.answer}</p></div>
+${cover ? `  <img class="cover" src="${cover}" alt="" width="1200" height="630" decoding="async" fetchpriority="high">\n` : ''}  <div class="answer"><span class="lbl">結論</span><p>${a.answer}</p></div>
 ${a.body}
 ${a.cat === 'visa' ? visaNote(d) : ''}
 ${jobsBox(a)}
